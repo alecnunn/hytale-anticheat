@@ -1,0 +1,81 @@
+{
+  "enabled": true,
+  "verbose_logging": false,
+  "alert_permissions": "anticheat.alerts",
+  "violation_decay": {
+    "enabled": true,
+    "interval_minutes": 5,
+    "decay_percentage": 50
+  },
+  "grace_periods": {
+    "spawn_seconds": 3,
+    "teleport_seconds": 10
+  },
+  "enforcement": {
+    "warning_threshold": 5,
+    "alert_threshold": 15,
+    "warning_message": "[AntiCheat] Warning: Suspicious behavior detected. Please play legitimately.",
+    "alert_format": "[AntiCheat] ALERT: {player} flagged for {check} ({violations} violations) - Manual review required"
+  },
+  "checks": {
+    "SPEED": {
+      "enabled": true,
+      "max_speed_multiplier": 1.2,
+      "consecutive_violations_required": 3,
+      "severity_per_violation": 1.5
+    },
+    "FLY": {
+      "enabled": true,
+      "max_airtime_seconds": 3.0,
+      "hover_tolerance": 0.1,
+      "severity_per_violation": 2.0
+    },
+    "VELOCITY": {
+      "enabled": true,
+      "tolerance_percentage": 30,
+      "severity_per_violation": 1.0
+    },
+    "NOFALL": {
+      "enabled": true,
+      "min_fall_distance": 3.0,
+      "severity_per_violation": 1.5
+    },
+    "KILLAURA": {
+      "enabled": true,
+      "max_rotation_speed_degrees": 180,
+      "max_attacks_per_second": 10,
+      "multi_target_window_ms": 100,
+      "severity_per_violation": 2.5
+    },
+    "REACH": {
+      "enabled": true,
+      "max_reach_blocks": 6.0,
+      "consecutive_violations_required": 2,
+      "severity_per_violation": 2.0
+    },
+    "AUTOCLICKER": {
+      "enabled": true,
+      "max_cps": 20,
+      "min_variance_ms": 5,
+      "sample_size": 20,
+      "severity_per_violation": 1.5
+    },
+    "NUKER": {
+      "enabled": true,
+      "max_blocks_per_second": 5,
+      "window_seconds": 1,
+      "severity_per_violation": 2.0
+    },
+    "FASTBREAK": {
+      "enabled": true,
+      "tolerance_percentage": 10,
+      "severity_per_violation": 1.5
+    },
+    "SCAFFOLD": {
+      "enabled": true,
+      "max_placement_rate": 10,
+      "rotation_snap_threshold": 160,
+      "severity_per_violation": 2.0
+    }
+  }
+}

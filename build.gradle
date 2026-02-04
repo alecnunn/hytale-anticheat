@@ -1,0 +1,52 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.tenebrislabs.hytale'
+version = '0.1.0'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+tasks.withType(JavaCompile) {
+    options.compilerArgs << "-Xlint:deprecation"
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Hytale server JAR (provided at runtime, not bundled)
+    compileOnly files('./HytaleServer.jar')
+
+    // JSON parsing (if not provided by server)
+    implementation 'com.google.code.gson:gson:2.10.1'
+
+    // Testing
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.0'
+}
+
+jar {
+    archiveBaseName = 'hytale-anticheat'
+    archiveVersion = version
+
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
+    // Include everything from main output (classes + resources)
+    from(sourceSets.main.output)
+}
+
+test {
+    useJUnitPlatform()
+}
+
+tasks.register('copyToMods', Copy) {
+    from jar
+    into './mods'
+    description = 'Copy built plugin to server mods directory'
+}
+
+build.finalizedBy copyToMods

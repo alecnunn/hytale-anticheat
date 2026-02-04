@@ -1,0 +1,15 @@
+{
+  "Group": "TenebrisLabs",
+  "Name": "AntiCheat",
+  "Version": "0.1.0",
+  "Description": "Server-side anticheat plugin for detecting and preventing common exploits including speed, fly, reach, killaura, and block-related cheats",
+  "Authors": [
+    {
+      "Name": "Alec Nunn",
+      "Url": "https://github.com/alecnunn"
+    }
+  ],
+  "Website": "https://github.com/alecnunn/hytale-anticheat",
+  "Main": "com.tenebrislabs.hytale.anticheat.HytaleAntiCheatPlugin",
+  "ServerVersion": "*"
+}
